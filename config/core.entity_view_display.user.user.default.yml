@@ -23,4 +23,5 @@ content:
     weight: 1
     region: content
 hidden:
+  created: true
   langcode: true
