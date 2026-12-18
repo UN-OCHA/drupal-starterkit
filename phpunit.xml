@@ -1,23 +1,26 @@
 <?xml version="1.0" encoding="UTF-8"?>
-
-<!-- TODO set checkForUnintentionallyCoveredCode="true" once https://www.drupal.org/node/2626832 is resolved. -->
-<!-- PHPUnit expects functional tests to be run with either a privileged user
- or your current system user. See core/tests/README.md and
- https://www.drupal.org/node/2116263 for details.
--->
-<phpunit bootstrap="./vendor/weitzman/drupal-test-traits/src/bootstrap.php" colors="true"
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="https://schema.phpunit.de/11.5/phpunit.xsd"
+         bootstrap="./html/core/tests/bootstrap.php"
+         colors="true"
          beStrictAboutTestsThatDoNotTestAnything="true"
          beStrictAboutOutputDuringTests="true"
          beStrictAboutChangesToGlobalState="true"
          failOnWarning="true"
-         printerClass="\Drupal\Tests\Listeners\HtmlOutputPrinter"
-         cacheResult="false">
+         cacheResult="true"
+         executionOrder="defects"
+         displayDetailsOnTestsThatTriggerDeprecations="true"
+         displayDetailsOnTestsThatTriggerErrors="true"
+         displayDetailsOnTestsThatTriggerWarnings="true"
+         displayDetailsOnPhpunitDeprecations="true"
+         stopOnError="true"
+         stopOnFailure="true"
+         stopOnWarning="true">
   <php>
-    <!-- Set error reporting to E_ALL. -->
-    <ini name="error_reporting" value="32767"/>
+    <!-- E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED -->
+    <ini name="error_reporting" value="22527"/>
     <!-- Do not limit the amount of memory tests take to run. -->
     <ini name="memory_limit" value="-1"/>
-    <env name="SYMFONY_DEPRECATIONS_HELPER" value="weak"/>
     <env name="DTT_BASE_URL" value="http://starterkit.test/"/>
     <env name="DTT_API_URL" value="http://localhost:9222"/>
     <!-- Example SIMPLETEST_BASE_URL value: http://localhost -->
@@ -40,6 +43,30 @@
     <!-- Example for changing the driver args to webdriver tests MINK_DRIVER_ARGS_WEBDRIVER value: '["chrome", { "chromeOptions": { "w3c": false } }, "http://localhost:4444/wd/hub"]' For using the Firefox browser, replace "chrome" with "firefox" -->
     <env name="MINK_DRIVER_ARGS_WEBDRIVER" value=''/>
   </php>
+  <extensions>
+    <!-- Deprecation handler.
+      This extension allows to ignore some deprecations on the project overall,
+      and/or to enable the Symfony debug classloader to trigger deprecations
+      while checking class parameters and return types at class loading time.
+      The configuration defined here can be overridden by defining the
+      environment variable DRUPAL_DEPRECATION_FILTER_CONFIG whose value must be
+      a JSON string containing an array with the same parameter names as keys.
+      For example,
+      DRUPAL_DEPRECATION_FILTER_CONFIG='{"enableDebugClassLoader":false}'
+    -->
+    <bootstrap class="Drupal\TestTools\Extension\DeprecationBridge\DeprecationHandler">
+      <!-- Set to true to enable project level deprecation ignore patterns.
+        The deprecations ignored with this mechanism are not relayed to PHPUnit
+        for processing. -->
+      <parameter name="enableProjectIgnores" value="true"/>
+      <!-- The path to a file containing the deprecation ignore patterns.
+        Relative paths are resolved against Drupal's root directory. -->
+      <parameter name="projectIgnoreFile" value="core/.deprecation-ignore.txt"/>
+      <!-- Set to true to enable Symfony's DebugClassLoader.
+        See https://github.com/symfony/error-handler -->
+      <parameter name="enableDebugClassLoader" value="true"/>
+    </bootstrap>
+  </extensions>
   <testsuites>
     <testsuite name="Unit">
       <directory>./html/modules/custom/*/tests/src/Unit</directory>
@@ -48,11 +75,9 @@
       <directory>./html/modules/custom/*/tests/src/ExistingSite</directory>
     </testsuite>
   </testsuites>
-  <coverage includeUncoveredFiles="false"
-            processUncoveredFiles="false"
-            pathCoverage="false"
-            ignoreDeprecatedCodeUnits="true"
-            disableCodeCoverageIgnore="true">
+  <source ignoreIndirectDeprecations="true"
+          restrictNotices="true"
+          restrictWarnings="true">
     <include>
       <directory suffix=".php">./html/modules/custom</directory>
       <directory suffix=".module">./html/modules/custom</directory>
@@ -66,14 +91,15 @@
       <directory>./html/modules/custom/*/*/tests</directory>
       <directory>./html/modules/custom/*/src/Exception</directory>
     </exclude>
+  </source>
+
+  <coverage pathCoverage="false"
+            ignoreDeprecatedCodeUnits="true"
+            disableCodeCoverageIgnore="true">
     <report>
       <html outputDirectory="coverage/html" lowUpperBound="50" highLowerBound="90"/>
       <text outputFile="coverage/coverage.txt" showUncoveredFiles="false"/>
       <xml outputDirectory="coverage/xml"/>
     </report>
   </coverage>
-  <listeners>
-    <listener class="\Drupal\Tests\Listeners\DrupalListener">
-    </listener>
-  </listeners>
 </phpunit>
