@@ -49,6 +49,7 @@
         "drupal/social_auth_hid": "^5",
         "drupal/stable": "^2.0",
         "drupal/stage_file_proxy": "^3",
+        "drupal/text_with_summary": "^1.0",
         "drupal/user_display_name": "^1.1",
         "drupal/user_expire": "^2",
         "drupal/username_enumeration_prevention": "^1.3",

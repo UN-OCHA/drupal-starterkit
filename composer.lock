@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "7a3c77ca807091d9120421a684646779",
+    "content-hash": "055d3adf57a0d7a9d9e89649c2c9349f",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -3787,6 +3787,60 @@
                 "source": "https://git.drupalcode.org/project/stage_file_proxy"
             },
             "published-time": "2026-10-28T14:04:16+00:00"
+        },
+        {
+            "name": "drupal/text_with_summary",
+            "version": "1.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/text_with_summary.git",
+                "reference": "1.0.0"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/text_with_summary-1.0.0.zip",
+                "reference": "1.0.0",
+                "shasum": "c8e8e73e797b2f793eea6393ebbcc757e1e017ff"
+            },
+            "require": {
+                "drupal/core": "^11.5 || ^12"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "1.0.0",
+                    "datestamp": "1788278137",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "mfb",
+                    "homepage": "https://www.drupal.org/user/12302"
+                },
+                {
+                    "name": "smustgrave",
+                    "homepage": "https://www.drupal.org/user/3252890"
+                }
+            ],
+            "description": "Defines the text_with_summary field type.",
+            "homepage": "https://drupal.org/project/text_with_summary",
+            "keywords": [
+                "Actively maintained",
+                "Content display"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/text_with_summary",
+                "issues": "https://drupal.org/project/issues/text_with_summary"
+            },
+            "published-time": "2026-09-01T15:54:16+00:00"
         },
         {
             "name": "drupal/token",
